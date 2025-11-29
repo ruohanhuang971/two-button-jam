@@ -1,0 +1,161 @@
+[gd_scene load_steps=11 format=3 uid="uid://qpxlt4lmcbga"]
+
+[ext_resource type="Script" uid="uid://4pwh4njw3pr7" path="res://scripts/claw.gd" id="1_xymyp"]
+[ext_resource type="Script" uid="uid://35aabbe4twmt" path="res://scripts/states/state_machine.gd" id="2_nge5k"]
+[ext_resource type="Script" uid="uid://3pn7c0pm6wo5" path="res://scripts/states/moving.gd" id="3_pq2vu"]
+[ext_resource type="Script" uid="uid://cryhssy07ccil" path="res://scripts/states/idle.gd" id="4_xrky6"]
+[ext_resource type="Script" uid="uid://ddkpkqfy2uaht" path="res://scripts/states/grabbing.gd" id="5_0u52l"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_65spy"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_0u52l"]
+
+[sub_resource type="Animation" id="Animation_0u52l"]
+resource_name = "Open"
+length = 0.3
+step = 0.05
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Arm-1:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.15, 0.2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0, 0, 0.7853982), Vector3(0, 0, 0.5235988)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Arm-2:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.15, 0.2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(0, -2.0943952, 0), Vector3(0, -2.0943952, 0.7853982), Vector3(0, -2.0943952, 0.5235988)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Arm-3:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.15, 0.2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 2.0943952, 0), Vector3(0, 2.0943952, 0.7853982), Vector3(0, 2.0943952, 0.5235988)]
+}
+
+[sub_resource type="Animation" id="Animation_u0718"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Arm-1:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Arm-2:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, -2.0943952, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Arm-3:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 2.0943952, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_psfm8"]
+_data = {
+&"Open": SubResource("Animation_0u52l"),
+&"RESET": SubResource("Animation_u0718")
+}
+
+[node name="Claw" type="Node3D"]
+script = ExtResource("1_xymyp")
+
+[node name="Arm-1" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0)
+
+[node name="CSGMesh3D2" type="MeshInstance3D" parent="Arm-1"]
+transform = Transform3D(0.14142138, -0.35355338, 0, 0.14142138, 0.35355338, 0, 0, 0, 0.20000002, 0.35818356, -0.30317956, 0)
+mesh = SubResource("CapsuleMesh_65spy")
+
+[node name="CSGMesh3D" type="MeshInstance3D" parent="Arm-1"]
+transform = Transform3D(0.1638304, 0.2867882, 0, -0.114715286, 0.409576, 0, 0, 0, 0.19999999, 0.41541284, -0.965, 0)
+mesh = SubResource("CapsuleMesh_65spy")
+
+[node name="Arm-2" type="Node3D" parent="."]
+transform = Transform3D(-0.50000006, 0, -0.8660254, 0, 1, 0, 0.8660254, 0, -0.50000006, 0, 0.7, 0)
+
+[node name="CSGMesh3D2" type="MeshInstance3D" parent="Arm-2"]
+transform = Transform3D(0.14142138, -0.35355338, 0, 0.14142138, 0.35355338, 0, 0, 0, 0.20000002, 0.35818356, -0.30317956, 0)
+mesh = SubResource("CapsuleMesh_65spy")
+
+[node name="CSGMesh3D" type="MeshInstance3D" parent="Arm-2"]
+transform = Transform3D(0.1638304, 0.2867882, 0, -0.114715286, 0.409576, 0, 0, 0, 0.19999999, 0.41541284, -0.965, 0)
+mesh = SubResource("CapsuleMesh_65spy")
+
+[node name="Arm-3" type="Node3D" parent="."]
+transform = Transform3D(-0.50000006, 0, 0.8660254, 0, 1, 0, -0.8660254, 0, -0.50000006, 0, 0.7, 0)
+
+[node name="CSGMesh3D2" type="MeshInstance3D" parent="Arm-3"]
+transform = Transform3D(0.14142138, -0.35355338, 0, 0.14142138, 0.35355338, 0, 0, 0, 0.20000002, 0.35818356, -0.30317956, 0)
+mesh = SubResource("CapsuleMesh_65spy")
+
+[node name="CSGMesh3D" type="MeshInstance3D" parent="Arm-3"]
+transform = Transform3D(0.1638304, 0.2867882, 0, -0.114715286, 0.409576, 0, 0, 0, 0.19999999, 0.41541284, -0.965, 0)
+mesh = SubResource("CapsuleMesh_65spy")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0.75, 0)
+shape = SubResource("SphereShape3D_0u52l")
+
+[node name="StateMachine" type="Node" parent="." node_paths=PackedStringArray("inital_state")]
+script = ExtResource("2_nge5k")
+inital_state = NodePath("Idle")
+
+[node name="Idle" type="Node" parent="StateMachine" node_paths=PackedStringArray("claw")]
+script = ExtResource("4_xrky6")
+claw = NodePath("../..")
+metadata/_custom_type_script = "uid://cryhssy07ccil"
+
+[node name="Moving" type="Node" parent="StateMachine" node_paths=PackedStringArray("claw")]
+script = ExtResource("3_pq2vu")
+claw = NodePath("../..")
+metadata/_custom_type_script = "uid://3pn7c0pm6wo5"
+
+[node name="Grabbing" type="Node" parent="StateMachine" node_paths=PackedStringArray("claw")]
+script = ExtResource("5_0u52l")
+claw = NodePath("../..")
+metadata/_custom_type_script = "uid://ddkpkqfy2uaht"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_psfm8")
+}

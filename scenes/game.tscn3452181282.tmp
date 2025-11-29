@@ -1,0 +1,63 @@
+[gd_scene load_steps=7 format=3 uid="uid://ct312edkrhceb"]
+
+[ext_resource type="PackedScene" uid="uid://qpxlt4lmcbga" path="res://scenes/claw.tscn" id="1_uwrxv"]
+[ext_resource type="Script" uid="uid://4pwh4njw3pr7" path="res://scenes/claw.gd" id="2_yqjtg"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_8cj0n"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_uwrxv"]
+sky_material = SubResource("ProceduralSkyMaterial_8cj0n")
+
+[sub_resource type="Environment" id="Environment_yqjtg"]
+background_mode = 2
+sky = SubResource("Sky_uwrxv")
+tonemap_mode = 2
+glow_enabled = true
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_8cj0n"]
+size = Vector2(10, 10)
+
+[node name="Node3D" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_yqjtg")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 8.619499, 0)
+light_energy = 5.0
+shadow_enabled = true
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.239551, 3.3200028)
+metadata/_edit_lock_ = true
+
+[node name="Claw" parent="." instance=ExtResource("1_uwrxv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.96, 3, 0)
+script = ExtResource("2_yqjtg")
+
+[node name="Room" type="Node" parent="."]
+
+[node name="Floor" type="MeshInstance3D" parent="Room"]
+mesh = SubResource("PlaneMesh_8cj0n")
+skeleton = NodePath("../..")
+metadata/_edit_lock_ = true
+
+[node name="Wall-left" type="MeshInstance3D" parent="Room"]
+transform = Transform3D(-4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0, 1, -5, 5, 0)
+mesh = SubResource("PlaneMesh_8cj0n")
+skeleton = NodePath("../..")
+metadata/_edit_lock_ = true
+
+[node name="Wall-front" type="MeshInstance3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 5, -5)
+mesh = SubResource("PlaneMesh_8cj0n")
+skeleton = NodePath("../..")
+metadata/_edit_lock_ = true
+
+[node name="Wall-Right" type="MeshInstance3D" parent="Room"]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 5, 5, 0)
+mesh = SubResource("PlaneMesh_8cj0n")
+skeleton = NodePath("../..")
+metadata/_edit_lock_ = true
