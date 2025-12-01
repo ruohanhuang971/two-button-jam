@@ -1,7 +1,7 @@
 class_name Moving
 extends State
 
-@export var claw: Node3D;
+@export var claw: CharacterBody3D;
 
 var LEFT_BOUND := -3;
 var RIGHT_BOUND := 3;

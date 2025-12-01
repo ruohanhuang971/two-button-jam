@@ -20,6 +20,7 @@ func _ready() -> void:
 
 # update behavior based on current state
 func _process(delta: float) -> void:
+	print(current_state.name)
 	if current_state:
 		current_state.update(delta);
 
